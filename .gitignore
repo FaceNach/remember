@@ -1,0 +1,66 @@
+# --- Sensitive env/config ---
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+secrets.*
+config/local.*
+*.local
+
+# --- Keys / certificates ---
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# --- Logs / temp ---
+*.log
+logs/
+tmp/
+temp/
+
+# --- Database dumps / backups ---
+*.sql
+*.dump
+*.bak
+*.backup
+
+# --- Go build artifacts ---
+bin/
+dist/
+build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+*.coverprofile
+.air.toml
+
+
+# --- Editor / OS noise (local) ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Docker / Compose (including base file) ---
+docker-compose.yml
+docker-compose.yaml
+docker-compose.override.yml
+docker-compose.override.yaml
+docker-compose.local.yml
+docker-compose.local.yaml
+compose.yml
+compose.yaml
+compose.override.yml
+compose.override.yaml
+compose.local.yml
+compose.local.yaml
