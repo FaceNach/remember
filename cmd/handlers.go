@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"remember/cmd/mappers"
+	"remember/internal/postgres/models"
 )
 
 func (app *Config) TestingThis(w http.ResponseWriter, r *http.Request){
@@ -23,6 +25,8 @@ func (app *Config) ChatCompletionsHandler(w http.ResponseWriter, r *http.Request
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 
+	ctx := r.Context()
+
 	data, err := io.ReadAll(r.Body)
 	if err != nil {
 		app.ErrorLogger.Printf("Error: %v", err)
@@ -31,6 +35,19 @@ func (app *Config) ChatCompletionsHandler(w http.ResponseWriter, r *http.Request
 	}
 	defer r.Body.Close()
 
+	var chatRequest models.ChatRequest
+
+	err = json.Unmarshal(data, &chatRequest)
+	if err != nil {
+	  app.ErrorLogger.Printf("Error: %v", err)
+	  http.Error(w, "error parsing data", http.StatusInternalServerError)
+	  return
+	}
+
+	newSession := mappers.MapRequestToSession(&chatRequest)
+
+	app.Store.Sessions.CreateNewSession(ctx, newSession)
+	
 	out, err := app.Ollama.ChatCompletions(data)
 	if err != nil {
 		app.ErrorLogger.Printf("Error: %v", err)

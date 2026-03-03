@@ -15,6 +15,14 @@ type Ollama struct {
 	InfoLogger  *log.Logger
 }
 
+func New(envFile *env.EnvFile, errorLogger *log.Logger, infoLogger *log.Logger) *Ollama{
+	return &Ollama{
+		EnvFile: envFile,
+		ErrorLogger: errorLogger,
+		InfoLogger: infoLogger,
+	}
+}
+
 func (o *Ollama) ChatCompletions(data []byte) ([]byte, error) {
 
 	resp, err := http.Post(o.EnvFile.OLLAMA_URL+"/v1/chat/completions", "application/json", bytes.NewReader(data))
