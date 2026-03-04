@@ -6,7 +6,7 @@ import (
 	"remember/cmd/env"
 	"remember/internal/ollama"
 	"remember/internal/postgres"
-	"remember/internal/postgres/store"
+	"remember/internal/services"
 )
 
 type Config struct {
@@ -16,5 +16,6 @@ type Config struct {
 	InfoLogger  *log.Logger
 	DB          *postgres.PostgresDB
 	Ollama      *ollama.Ollama
-	Store       *store.Store
+	SessionsServices *services.SessionsService
+	MessagesServices *services.MessagesServices
 }

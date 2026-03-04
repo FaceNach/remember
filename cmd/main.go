@@ -7,6 +7,7 @@ import (
 	"remember/internal/ollama"
 	"remember/internal/postgres"
 	"remember/internal/postgres/store"
+	"remember/internal/services"
 
 	"github.com/joho/godotenv"
 )
@@ -25,7 +26,9 @@ func main() {
 
 	db := postgres.New(envFile, errorLogger, infoLogger)
 	ollamaClient := ollama.New(envFile, errorLogger, infoLogger)
-	store := store.New(db, errorLogger, infoLogger)
+	store := store.New(db, infoLogger)
+	sessionsServices := services.NewSessionService(store, infoLogger)
+	messagesServices := services.NewMessageServices(store, infoLogger)
 
 	if err := db.Connect(); err != nil {
 		errorLogger.Fatalf("Failed to connect to database: %v", err)
@@ -33,13 +36,14 @@ func main() {
 	defer db.Close()
 
 	app := Config{
-		Mux:         mux,
-		EnvFile:     envFile,
-		ErrorLogger: errorLogger,
-		InfoLogger:  infoLogger,
-		DB:          db,
-		Ollama: ollamaClient,
-		Store: store,
+		Mux:              mux,
+		EnvFile:          envFile,
+		ErrorLogger:      errorLogger,
+		InfoLogger:       infoLogger,
+		DB:               db,
+		Ollama:           ollamaClient,
+		SessionsServices: sessionsServices,
+		MessagesServices: messagesServices,
 	}
 
 	app.Listen()

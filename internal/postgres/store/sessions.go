@@ -9,7 +9,6 @@ import (
 
 type SessionsRepository struct {
 	db          *postgres.PostgresDB
-	ErrorLogger *log.Logger
 	InfoLogger  *log.Logger
 }
 
@@ -22,7 +21,7 @@ func (s *SessionsRepository) CreateNewSession(ctx context.Context, session *mode
 		Scan(&session.ID, &session.CreatedAt, &session.UpdatedAt)
 
 	if err != nil {
-		s.ErrorLogger.Printf("Error creating session: %v", err)
+	
 		return err
 	}
 

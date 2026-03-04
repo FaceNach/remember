@@ -11,17 +11,15 @@ type Store struct {
 	Messages *MessagesRepository
 }
 
-func New(db *postgres.PostgresDB, errorLogger *log.Logger, infoLogger *log.Logger) *Store {
+func New(db *postgres.PostgresDB, infoLogger *log.Logger) *Store {
 	return &Store{
 		db: db,
 		Sessions: &SessionsRepository{
 			db:          db,
-			ErrorLogger: errorLogger,
 			InfoLogger:  infoLogger,
 		},
 		Messages: &MessagesRepository{
 			db:          db,
-			ErrorLogger: errorLogger,
 			InfoLogger:  infoLogger,
 		},
 	}
