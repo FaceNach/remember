@@ -13,9 +13,9 @@ func RequestToSession(req *models.ChatRequest) (*models.Session, error) {
 	}
 
 	return &models.Session{
-		Title:        "Nueva conversación", //*TODO need to make titles.
+		Title:        "New Conversation", //*TODO need to make titles.
 		Models:       []string{req.Model},
-		Provider:     "ollama", //*TODO check always for provider, not hardcoging it.
+		Provider:     req.Provider,
 		SystemPrompt: systemPrompt,
 	}, nil
 }
@@ -37,5 +37,17 @@ func ResponseToMessage(res *models.ChatResponse, sessionID string) (*models.Mess
 		PromptTokens:     &promptTokens,
 		CompletionTokens: &completionTokens,
 	}, nil
+}
 
+func RequestToDBMessage(contentMsg, role, model, sessionID string) (*models.Message, error) {
+	if len(contentMsg) == 0 {
+		return nil, errors.New("no content in the user messsage")
+	}
+
+	return &models.Message{
+		SessionID: sessionID,
+		Role:      role,
+		Content:   contentMsg,
+		Model:     model,
+	}, nil
 }

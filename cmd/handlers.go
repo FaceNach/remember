@@ -7,19 +7,6 @@ import (
 	"remember/internal/postgres/models"
 )
 
-func (app *Config) TestingThis(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-
-	response := map[string]string{
-		"message": "Hello from Testing!!",
-		"status":  "ok",
-	}
-
-	json.NewEncoder(w).Encode(response)
-	app.InfoLogger.Printf("GET /hello - 200 OK")
-}
-
 func (app *Config) ChatCompletionsHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
@@ -65,7 +52,7 @@ func (app *Config) ChatCompletionsHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	errM := app.MessagesServices.ServiceNewMessage(ctx, &chatResponse, newSession.ID)
+	errM := app.MessagesServices.ServiceNewMessage(ctx, &chatResponse, chatRequest.Messages[1].Content, chatRequest.Messages[1].Role, chatRequest.Model, newSession.ID)
 	if errM != nil {
 		app.ErrorLogger.Printf("Error: %v", errM.Err)
 		http.Error(w, errM.Message, errM.Code)

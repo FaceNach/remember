@@ -1,4 +1,4 @@
-package models 
+package models
 
 type ChatMessage struct {
 	Role    string `json:"role"`
@@ -7,6 +7,7 @@ type ChatMessage struct {
 
 type ChatRequest struct {
 	Model       string        `json:"model"`
+	Provider    string        `json:"provider"`
 	Messages    []ChatMessage `json:"messages"`
 	Temperature float32       `json:"temperature,omitempty"`
 	Stream      bool          `json:"stream"`
